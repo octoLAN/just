@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- hoffentlich passt das so mit handy -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    
+    <!-- seo text damit google mich mag (hat chatgpt geschrieben) -->
+    <meta name="description" content="D.J. Hütgens - Webentwicklung & KI-Prozessautomatisierung. High-End WordPress & Google Opal Lösungen.">
+
+    <title>D.J. Hütgens | Web & AI</title>
+    
+    <!-- HAB SCHRIFTEN LOKAL GEMACHT WEIL DSGVO NERVT -->
+    
+    <!-- tailwind cdn weil npm install nicht ging -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      // hier mein ganzes design zeug
+      // bloß nicht anfassen sonst geht alles kaputt
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              // hab einfach alle schriften rein kopiert die ich gefunden hab
+              sans: ['ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+              serif: ['ui-serif', 'Georgia', 'Cambria', '"Times New Roman"', 'Times', 'serif'],
+              mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', '"Liberation Mono"', '"Courier New"', 'monospace'],
+            },
+            colors: {
+              accent: '#00e5ff', // das blau sieht krass aus auf schwarz
+              dark: '#050505',
+              card: '#0a0a0a',
+            },
+            borderRadius: {
+              '4xl': '2rem',
+              '5xl': '2.5rem',
+            },
+            animation: {
+              'float': 'float 6s ease-in-out infinite', // macht dass es schwebt
+              'spin-slow': 'spin 12s linear infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' }, // wackelt bisschen
+              }
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      /* FIX FÜR IPHONE (TEXT WAR RIESIG WARUM AUCH IMMER) */
+      html {
+        -webkit-text-size-adjust: 100%; 
+        overflow-x: hidden; /* scrollbalken unten hat genervt */
+      }
+
+      body {
+        background-color: #020202;
+        color: #e2e8f0;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+        width: 100%;
+        position: relative;
+        hyphens: auto; /* wörter brechen sonst sieht kacke aus auf handy */
+      }
+      
+      /* damit mein laptop nicht abhebt beim laden */
+      .gpu-accelerated {
+        transform: translateZ(0);
+        will-change: transform, opacity;
+      }
+
+      /* scrollbalken stylen (tutorial von youtube) */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #020202;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #333;
+        border-radius: 99px;
+        border: 2px solid #020202;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #555;
+      }
+
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #444;
+      }
+      
+      /* glas effekt */
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.07);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(12px); 
+        -webkit-backdrop-filter: blur(12px);
+      }
+      
+      .glass-pill {
+        background: rgba(5, 5, 5, 0.85);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        box-shadow: 0 10px 40px -10px rgba(0,0,0,0.8);
+      }
+
+      /* blau machen wenn man markiert */
+      ::selection {
+        background: #00e5ff;
+        color: #000;
+      }
+      
+      /* taschenlampe im hintergrund (kopiert von codepen) */
+      .spotlight {
+        pointer-events: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        background: radial-gradient(600px circle at var(--x, 50%) var(--y, 50%), rgba(0, 229, 255, 0.04), transparent 40%);
+        transition: background 0.1s ease;
+      }
+    </style>
+    
+    <!-- React 19 Import Map - hoffe die urls bleiben so -->
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.0.0-rc-69d4b800-20241021",
+    "react-dom/client": "https://esm.sh/react-dom@19.0.0-rc-69d4b800-20241021/client",
+    "react-dom": "https://esm.sh/react-dom@19.0.0-rc-69d4b800-20241021",
+    "framer-motion": "https://esm.sh/framer-motion@11.11.10?external=react,react-dom",
+    "lucide-react": "https://esm.sh/lucide-react@0.454.0?external=react,react-dom",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.40.0"
+  }
+}
+</script>
+    
+    <!-- vorladen damit schneller -->
+    <link rel="modulepreload" href="https://esm.sh/react@19.0.0-rc-69d4b800-20241021">
+    <link rel="modulepreload" href="https://esm.sh/react-dom@19.0.0-rc-69d4b800-20241021/client">
+    <link rel="modulepreload" href="https://esm.sh/framer-motion@11.11.10?external=react,react-dom">
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <!-- hier kommt die app rein, wehe das div fehlt -->
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
